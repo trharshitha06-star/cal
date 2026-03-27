@@ -240,22 +240,16 @@
             return 'F';
         }
 
-        // Auto-update grade when marks change
-        function updateGrade(subjectNum) {
-            const marksInput = document.getElementById(`grade${subjectNum}`);
-            const letterSelect = document.getElementById(`letter${subjectNum}`);
-            
-            marksInput.addEventListener('input', function() {
-                const marks = parseInt(this.value) || 0;
-                const grade = getLetterGrade(marks);
-                letterSelect.value = grade;
-            });
-        }
+      <option value="">Select Grade</option>
+<option value="O">O</option>
+<option value="A+">A+</option>
+<option value="A">A</option>
+<option value="B+">B+</option>
+<option value="B">B</option>
+<option value="C">C</option>
+<option value="F">F</option>
 
-        // Initialize auto-grade for all 8 subjects
-        for (let i = 1; i <= 8; i++) {
-            updateGrade(i);
-        }
+       
 
         function calculateSGPA() {
             let totalGradePoints = 0;
@@ -264,7 +258,8 @@
             for (let i = 1; i <= 8; i++) {
                 const marks = parseInt(document.getElementById(`grade${i}`).value) || 0;
                 const credits = parseInt(document.getElementById(`credit${i}`).value) || 0;
-                const gradePoint = getGradePoint(marks);
+               const letter = document.getElementById(`letter${i}`).value;
+               const gradePoint = gradePoints[letter] || 0;
                 
                 totalGradePoints += gradePoint * credits;
                 totalCredits += credits;
