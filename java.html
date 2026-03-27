@@ -1,0 +1,44 @@
+def get_grade_points():
+    grades = []
+    print("Enter grade points for 8 subjects (e.g., 10, 9, 8):")
+    for i in range(8):
+        gp = float(input(f"Subject {i+1}: "))
+        grades.append(gp)
+    return grades
+
+def calculate_sgpa(grades, credits_per_subject=3):
+    total_credits = 8 * credits_per_subject  # 8 subjects, each 3 credits
+    total_points = sum(gp * credits_per_subject for gp in grades)
+    sgpa = total_points / total_credits
+    return round(sgpa, 2)
+
+def calculate_cgpa(old_cgpa, old_total_credits, new_sgpa, new_credits):
+    total_points = old_cgpa * old_total_credits + new_sgpa * new_credits
+    total_credits = old_total_credits + new_credits
+    cgpa = total_points / total_credits if total_credits > 0 else 0.0
+    return round(cgpa, 2)
+
+def main():
+    print("=== SGPA & CGPA Calculator ===\n")
+    
+    # Optionally take previous CGPA
+    old_cgpa = float(input("Enter previous CGPA (enter 0 if this is your first semester): "))
+    old_total_credits = int(input("Enter total credits so far (0 if first semester): "))
+    
+    # Get current semester grades
+    grades = get_grade_points()
+    
+    # Assume 3 credits per subject; total 24 credits for 8 subjects
+    credits_per_subject = int(input("Enter credits per subject (default 3): ") or 3)
+    current_credits = 8 * credits_per_subject
+    
+    # SGPA for current semester
+    sgpa = calculate_sgpa(grades, credits_per_subject)
+    print(f"\nSGPA for this semester: {sgpa}")
+    
+    # CGPA after including this semester
+    cgpa = calculate_cgpa(old_cgpa, old_total_credits, sgpa, current_credits)
+    print(f"Updated CGPA: {cgpa}")
+
+if __name__ == "__main__":
+    main()
